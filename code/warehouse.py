@@ -112,13 +112,12 @@ def authenticate():
         
         # Prompt for a userid until the user logs in
         while True:
-            userid = input("Enter your userid: ")
+            userid = input("Enter your userid: ").strip()
 
             # Userid not found, so offer to create a new account
             if userid not in userids:
                 print("User ID not found")
-                choice = input("Create a new account? (y/n): ")
-                if choice.lower() == "y":
+                if ask_yes_no("Create a new account? (y/n): "):
                     sign_up()
                     break  # go back and re-read users.csv with the new user
                 continue
@@ -146,17 +145,22 @@ def authenticate():
 def lookup_products(products):
     found_products = []
 
+    # a failed scan can return None, so treat it as an empty scan
+    if products == None:
+        products = ""
+
     for item in products.split():
         found = False
         file = open("products.csv")
         for line in file:
             row = line.strip().split(",")
-            if len(row) == 2 and row[0].strip().lower() == item.lower():
-                found_products.append([row[0].strip(), float(row[1])])
-                found = True
+            if len(row) >= 2 and row[0].strip().lower() == item.lower():
+                try:
+                    found_products.append([row[0].strip(), float(row[1])])
+                except ValueError:
+                    print("Warning: " + item + " has an invalid price in products.csv, skipping.")
+                found = True  # it exists in the file, so don't also print "not found"
                 break
-                
-        file.close()
 
         if not found:
             print(f"Warning: {item} not found in products.csv, skipping.")
@@ -242,8 +246,10 @@ def pack_products(product_list):
         arm.rotate_gripper(-8)
         arm.rotate_gripper(15)
         sleep(3)
+        packed.append(product)
 
     arm.home()
+    return packed
 
 
 def complete_order(userid, product_list):
@@ -262,7 +268,7 @@ def complete_order(userid, product_list):
             subtotal += price
             valid_products.append([name, price])
         else:
-            print("invalid order.")
+            print("invalid price for " + str(name) + ", skipping.")
 
     if not valid_products:
         print("cannot complete order")
@@ -283,7 +289,7 @@ def complete_order(userid, product_list):
     print("-" * 40)
 
     for name, price in valid_products:
-        print(f"{name} ${price:.2f}")
+        print(name + " " * (21 - len(name)) + f"${price:.2f}")
 
     print("-" * 40)
     print(f"Subtotal:       ${subtotal:.2f}")
@@ -406,7 +412,7 @@ def main():
     # Prompt the user to start placing orders
     more_orders = input("Do you want to place an order? (yes/no): ").strip().lower()
     
-    while more_orders == "yes":
+    while more_orders:
         print("Scan a barcode to place your order")
         products = scan_barcode()
         product_list = lookup_products(products)
@@ -415,11 +421,14 @@ def main():
         if len(product_list) == 0:
             print("No valid products found. Order not placed.")
         else:
-            pack_products(product_list)
-            complete_order(userid, product_list)
+            # only charge for items the arm actually packed
+            packed = pack_products(product_list)
+            if len(packed) == 0:
+                print("No products could be packed. Order not placed.")
+            else:
+                complete_order(userid, packed)
 
-        more_orders = input("Do you want to place another order? (yes/no): ").strip().lower()
-
+        more_orders = ask_yes_no("Do you want to place another order? (yes/no): ")
     # Display the user's overall order history and exit message
     customer_summary(userid)
     print("Thanks for shopping at Friday-22!")
