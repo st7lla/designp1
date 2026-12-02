@@ -240,9 +240,21 @@ def complete_order(userid, product_list):
 
 
 def customer_summary(userid):
+    """
+    Reads order history from 'orders.csv' and prints a formatted summary
+    of total orders, total amount spent, and item quantities for a given user.
+
+    Parameters:
+        userid (str)
+
+    Returns:
+        None
+    """
+    
     total_orders = 0
     total_spent = 0.0
 
+    #Parallel list to track the item and their qty
     product_names = []
     product_counts = []
 
@@ -258,17 +270,24 @@ def customer_summary(userid):
 
         data = new_row.split(",")
 
-        ## each row is userid, total, then the products
+        # each row is userid, total, then the products
         if data[0] == userid:
             total_orders += 1
             total_spent += float(data[1])
 
+            #Total of each item starting from index 2
             for i in range(2, len(data)):
                 item = data[i]
 
+                #ignores empty blocks
+                if item == "":
+                    continue
+                #if the porduct was counted before just add its index
                 if item in product_names:
                     index = product_names.index(item)
                     product_counts[index] += 1
+                    
+                #for new product add it to the list
                 else:
                     product_names.append(item)
                     product_counts.append(1)
