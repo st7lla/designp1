@@ -11,6 +11,11 @@ def authenticate():
     Returns:
         str: the userid of the user once logged in
     """
+    # Ask if the user already has an account, and sign them up if not
+    has_account = input("Do you have an account? (y/n): ")
+    if has_account.lower() != "y":
+        sign_up()
+
     while True:
         # Read users.csv into a list of userids and a list of hashed passwords
         userids = []
