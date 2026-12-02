@@ -124,16 +124,16 @@ def authenticate():
 def lookup_products(products):
     found_products = []
 
-    x = products.split()
-
-    for item in x:
+    for item in products.split():
         found = False
         file = open("products.csv")
         for line in file:
-            row = line.split(",")
-            if len(row) == 2 and row[0] == item:
-                found_products.append([row[0], float(row[1])])
+            row = line.strip().split(",")
+            if len(row) == 2 and row[0].strip().lower() == item.lower():
+                found_products.append([row[0].strip(), float(row[1])])
                 found = True
+                break
+                
         file.close()
 
         if not found:
