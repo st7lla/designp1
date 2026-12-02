@@ -121,15 +121,10 @@ def authenticate():
         print("Too many failed attempts. Re-enter ID")
 
 
-## placeholder until we get the actual scanner, just type the names in
-def scan_barcode():
-    return input("Scan / enter products (separated by spaces): ")
-
-
 def lookup_products(products):
     found_products = []
 
-    x = products.split(" ")
+    x = products.split()
 
     for item in x:
         found = False
@@ -160,30 +155,71 @@ def pack_products(product_list):
     Returns:
         None
     """
-    
     for product in product_list:
         name = product[0].strip().lower()
+        print("Packing " + product[0] + "...")
+
         if name == "rook":
-            position = ROOK_POS
+            arm.set_arm_position(ROOK_POS)
+            arm.rotate_gripper(-9)
+            arm.rotate_base(2)
+            arm.rotate_elbow(-7)
+            arm.rotate_shoulder(7)
+            arm.rotate_gripper(20)
+            sleep(2)
+            arm.rotate_shoulder(-40)
+
         elif name == "bottle":
-            position = BOTTLE_POS
+            arm.set_arm_position(BOTTLE_POS)
+            arm.rotate_gripper(-2)
+            arm.rotate_shoulder(15)
+            arm.rotate_gripper(24)
+            arm.rotate_shoulder(-40)
+
         elif name == "sponge":
-            position = SPONGE_POS
+            arm.set_arm_position(SPONGE_POS)
+            arm.rotate_gripper(-10)
+            arm.rotate_shoulder(10)
+            arm.rotate_wrist(8)
+            arm.rotate_gripper(35)
+            arm.rotate_shoulder(-40)
+
         elif name == "witchhat":
-            position = WITCHHAT_POS
+            arm.set_arm_position(WITCHHAT_POS)
+            arm.rotate_gripper(-6)
+            arm.rotate_elbow(-11)
+            arm.rotate_shoulder(13)
+            arm.rotate_wrist(4)
+            sleep(1)
+            arm.rotate_gripper(15)
+            arm.rotate_shoulder(-40)
+
         elif name == "bowl":
-            position = BOWL_POS
+            arm.set_arm_position(BOWL_POS)
+            arm.rotate_gripper(-8)
+            arm.rotate_elbow(-8)
+            arm.rotate_shoulder(7)
+            arm.rotate_gripper(15)
+            arm.rotate_shoulder(-40)
+
         elif name == "d12":
-            position = D12_POS
+            arm.set_arm_position(D12_POS)
+            arm.rotate_gripper(-6)
+            arm.rotate_elbow(-8)
+            arm.rotate_shoulder(8)
+            sleep(1)
+            arm.rotate_gripper(10)
+            arm.rotate_shoulder(-40)
+
         else:
             print("Error:", product[0], "is not a recognized product.")
             continue
 
-        print("Packing " + product[0] + "...")
-        arm.set_arm_position(position)
-        sleep(4)
+        # Move to shipping location and drop the item
         arm.set_arm_position(SHIPPING_POS)
-        sleep(4)
+        arm.rotate_gripper(-8)
+        arm.rotate_gripper(15)
+        sleep(3)
 
     arm.home()
 
