@@ -107,17 +107,9 @@ def authenticate():
 
     while True:
         # Read users.csv into a list of userids and a list of hashed passwords
-        userids = []
-        hashes = []
-        file = open("users.csv", "r")
-        for line in file:
-            line = line.strip()
-            if line != "":
-                parts = line.split(",")
-                userids.append(parts[0])
-                hashes.append(parts[1])
-        file.close()
-
+        # (load_users creates the file if it doesn't exist and skips bad lines)
+        userids, hashes = load_users()
+        
         # Prompt for a userid until the user logs in
         while True:
             userid = input("Enter your userid: ")
