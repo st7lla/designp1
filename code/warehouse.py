@@ -102,8 +102,7 @@ def authenticate():
         str: the userid of the user once logged in
     """
     # Ask if the user already has an account, and sign them up if not
-    has_account = input("Do you have an account? (y/n): ")
-    if has_account.lower() != "y":
+    if not ask_yes_no("Do you have an account? (y/n): "):
         sign_up()
 
     while True:
