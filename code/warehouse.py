@@ -129,11 +129,13 @@ def scan_barcode():
 def lookup_products(products):
     found_products = []
 
-    for item in products.split():
+    x = products.split(" ")
+
+    for item in x:
         found = False
         file = open("products.csv")
         for line in file:
-            row = line.strip().split(",")
+            row = line.split(",")
             if len(row) == 2 and row[0] == item:
                 found_products.append([row[0], float(row[1])])
                 found = True
@@ -146,6 +148,19 @@ def lookup_products(products):
 
 
 def pack_products(product_list):
+    """
+    Controls the Q arm to pick up each recognized product from its
+    designated position and move it to the shipping container, then homes
+    the arm.
+
+    parameters:
+        product_list (list): A list of product entries, where each entry's
+            first element (product[0]) is the product name (str).
+
+    Returns:
+        None
+    """
+    
     for product in product_list:
         name = product[0].strip().lower()
         if name == "rook":
@@ -317,17 +332,28 @@ def customer_summary(userid):
 
 
 def main():
+    """ Runs the main warehouse ordering workflow: authenticates the user,
+    processes one or more scanned orders, and displays a final
+    customer order summary.
+
+    Returns:
+        None
+    """
+    
     print("Welcome to the wonderful warehouse of Friday-22!!")
     print("You are free to place orders and we will ship them to the container!\n")
 
     userid = authenticate()
 
+    # Prompt the user to start placing orders
     more_orders = input("Do you want to place an order? (yes/no): ").strip().lower()
+    
     while more_orders == "yes":
         print("Scan a barcode to place your order")
         products = scan_barcode()
         product_list = lookup_products(products)
 
+        # Only pack and complete the order if valid products were found
         if len(product_list) == 0:
             print("No valid products found. Order not placed.")
         else:
@@ -336,6 +362,7 @@ def main():
 
         more_orders = input("Do you want to place another order? (yes/no): ").strip().lower()
 
+    # Display the user's overall order history and exit message
     customer_summary(userid)
     print("Thanks for shopping at Friday-22!")
 
