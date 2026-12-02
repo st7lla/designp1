@@ -40,10 +40,10 @@ def sign_up():
     userids, hashes = load_users()
 
     while True:
-        userid = input("Enter a new userid: ")
+        userid = input("Enter a new userid: ").strip()
 
-        if userid == "" or " " in userid or "," in userid:
-            print("Invalid ID - no blanks, spaces or commas")
+        if userid == "" or " " in userid or "\t" in userid or "," in userid:
+            print("Invalid ID - no blanks, spaces, tabs or commas")
         elif userid in userids:
             print("ID already taken, try another")
         else:
