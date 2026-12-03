@@ -280,23 +280,30 @@ def complete_order(userid, product_list):
     tax_amount = discounted_total * tax_rate
     final_total = discounted_total + tax_amount
 
+    sub_str = f"${subtotal:.2f}"
+    disc_label = f"Discount ({discount_percent}%):"
+    disc_str = f"-${discount_amount:.2f}"
+    tax_str = f"${tax_amount:.2f}"
+    tot_str = f"${final_total:.2f}"
+
     print("\n" + "=" * 40)
     print("             ORDER RECEIPT")
     print("=" * 40)
-    print(f"User ID: {userid}")
+    print(f"User ID:    {userid:>28}")
     print("-" * 40)
-    print("Item                 Price")
+    print(f"{'Item':<25}{'Price':>15}")
     print("-" * 40)
 
     for name, price in valid_products:
-        print(name + " " * (21 - len(name)) + f"${price:.2f}")
+        price_str = f"${price:.2f}"
+        print(f"{name:<25}{price_str:>15}")
 
     print("-" * 40)
-    print(f"Subtotal:       ${subtotal:.2f}")
-    print(f"Discount ({discount_percent}%)  -${discount_amount:.2f}")
-    print(f"Tax (13%):      ${tax_amount:.2f}")
+    print(f"{'Subtotal:':<25}{sub_str:>15}")
+    print(f"{disc_label:<25}{disc_str:>15}")
+    print(f"{'Tax (13%):':<25}{tax_str:>15}")
     print("-" * 40)
-    print(f"TOTAL:          ${final_total:.2f}")
+    print(f"{'TOTAL:':<25}{tot_str:>15}")
     print("=" * 40)
 
     order_data = [userid, f"{final_total:.2f}"]
