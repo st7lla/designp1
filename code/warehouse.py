@@ -1,3 +1,15 @@
+"""ENG1P13 - Fri-22 Warehouse Ordering System
+
+Stella Migmar, 400651317
+Rukayat Hossain, 400704484
+Eric Sun, 400726971
+Yasar Sadeq, 400681033
+
+This program lets a user sign up or log in, scan a barcode to place an
+order, and uses the Q arm to pack each product into the shipping
+container. A receipt is printed for every order and saved to orders.csv,
+and a summary of the user's order history is shown at the end."""
+
 import csv
 import random
 from time import sleep
@@ -19,6 +31,16 @@ SHIPPING_POS = [0.05380281520840685, -0.31212749135838896, 0.42416930736250485]
 
 
 def load_users():
+    """
+    Reads users.csv and returns the saved userids and hashed passwords
+    as two parallel lists. Creates users.csv if it doesn't exist yet.
+
+    Parameters:
+        None
+    Returns:
+        list: the userids stored in users.csv
+        list: the hashed passwords, in the same order as the userids
+    """
     userids = []
     hashes = []
 
@@ -37,6 +59,19 @@ def load_users():
 
 
 def sign_up():
+    """
+    Creates a new account. Asks for a userid that isn't already taken
+    and a strong password, then hashes the password with bcrypt and
+    saves the userid and hash to users.csv.
+
+    Parameters:
+        None
+    Returns:
+        str: the userid of the new account
+
+    Lead: Eric Sun, 400726971
+    Support: Yasar Sadeq, 400681033
+    """
     userids, hashes = load_users()
 
     while True:
@@ -100,6 +135,9 @@ def authenticate():
         None
     Returns:
         str: the userid of the user once logged in
+
+    Lead: Eric Sun, 400726971
+    Support: Stella Migmar, 400651317
     """
     # Ask if the user already has an account, and sign them up if not
     if not ask_yes_no("Do you have an account? (y/n): "):
@@ -143,6 +181,21 @@ def authenticate():
             print("Too many failed attempts. Re-enter ID")
 
 def lookup_products(products):
+    """
+    Looks up each scanned product in products.csv and gets its price.
+    Products that aren't in the file or have an invalid price are
+    skipped with a warning.
+
+    Parameters:
+        products (str): the scanned product names separated by spaces
+            (can be None if the scan failed)
+    Returns:
+        list: a [name, price] pair for each product found, where name
+            is a str and price is a float
+
+    Lead: Stella Migmar, 400651317
+    Support: Eric Sun, 400726971
+    """
     found_products = []
 
     # a failed scan can return None, so treat it as an empty scan
@@ -253,6 +306,22 @@ def pack_products(product_list):
 
 
 def complete_order(userid, product_list):
+    """
+    Calculates the subtotal, a random discount between 5% and 50%, and
+    13% tax for the packed products, then prints a receipt and saves
+    the order to orders.csv. Also prints the total number of orders
+    placed at the warehouse.
+
+    Parameters:
+        userid (str): the userid of the logged in user
+        product_list (list): a [name, price] pair for each product
+            that was packed
+    Returns:
+        None
+
+    Lead: Rukayat Hossain, 400704484
+    Support: Stella Migmar, 400651317
+    """
     tax_rate = 0.13
     discount_percent = random.randint(5, 50)
     subtotal = 0
@@ -335,6 +404,9 @@ def customer_summary(userid):
 
     Returns:
         None
+
+    Lead: Yasar Sadeq, 400681033
+    Support: Rukayat Hossain, 400704484
     """
     
     total_orders = 0
