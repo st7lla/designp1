@@ -1,4 +1,4 @@
-"""ENG1P13 - Fri-22 Warehouse Ordering System
+"""ENG 1P13 - Friday-22 Warehouse Ordering System
 
 Stella Migmar, 400651317
 Rukayat Hossain, 400704484
@@ -28,6 +28,27 @@ WITCHHAT_POS = [0.5271910841928377, -0.07120695997003954, 0.052176207437212185]
 BOWL_POS = [0.5543423776840543, -0.12138974624720286, 0.01810995164858714]
 D12_POS = [0.518854868200273, -0.0011941637511675499, 0.024168489690372386]
 SHIPPING_POS = [0.05380281520840685, -0.31212749135838896, 0.42416930736250485]
+
+
+def ask_yes_no(prompt):
+    """
+    Asks the user a yes or no question until they give a valid answer.
+    Accepts y, yes, n or no (not case sensitive).
+
+    Parameters:
+        prompt (str): the question to show the user
+    Returns:
+        bool: True if the user answered yes, False if they answered no
+    """
+    while True:
+        answer = input(prompt).strip().lower()
+
+        if answer == "y" or answer == "yes":
+            return True
+        elif answer == "n" or answer == "no":
+            return False
+        else:
+            print("Please enter y or n")
 
 
 def load_users():
@@ -234,6 +255,8 @@ def pack_products(product_list):
     Returns:
         None
     """
+    packed = []  # products the arm actually packed
+
     for product in product_list:
         name = product[0].strip().lower()
         print("Packing " + product[0] + "...")
@@ -489,7 +512,7 @@ def main():
     userid = authenticate()
 
     # Prompt the user to start placing orders
-    more_orders = input("Do you want to place an order? (yes/no): ").strip().lower()
+    more_orders = ask_yes_no("Do you want to place an order? (yes/no): ")
     
     while more_orders:
         print("Scan a barcode to place your order")
