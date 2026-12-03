@@ -255,8 +255,6 @@ def pack_products(product_list):
     Returns:
         None
     """
-    packed = []  # products the arm actually packed
-
     for product in product_list:
         name = product[0].strip().lower()
         print("Packing " + product[0] + "...")
@@ -322,10 +320,8 @@ def pack_products(product_list):
         arm.rotate_gripper(-8)
         arm.rotate_gripper(15)
         sleep(3)
-        packed.append(product)
 
     arm.home()
-    return packed
 
 
 def complete_order(userid, product_list):
