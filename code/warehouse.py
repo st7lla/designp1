@@ -523,12 +523,8 @@ def main():
         if len(product_list) == 0:
             print("No valid products found. Order not placed.")
         else:
-            # only charge for items the arm actually packed
-            packed = pack_products(product_list)
-            if len(packed) == 0:
-                print("No products could be packed. Order not placed.")
-            else:
-                complete_order(userid, packed)
+            pack_products(product_list)
+            complete_order(userid, product_list)
 
         more_orders = ask_yes_no("Do you want to place another order? (yes/no): ")
     # Display the user's overall order history and exit message
