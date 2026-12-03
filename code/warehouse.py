@@ -157,8 +157,8 @@ def authenticate():
     Returns:
         str: the userid of the user once logged in
 
-    Lead: Eric Sun, 400726971
-    Support: Stella Migmar, 400651317
+    Eric Sun, 400726971
+    
     """
     # Ask if the user already has an account, and sign them up if not
     if not ask_yes_no("Do you have an account? (y/n): "):
@@ -214,8 +214,8 @@ def lookup_products(products):
         list: a [name, price] pair for each product found, where name
             is a str and price is a float
 
-    Lead: Stella Migmar, 400651317
-    Support: Eric Sun, 400726971
+    Stella Migmar, 400651317
+    
     """
     found_products = []
 
@@ -342,8 +342,8 @@ def complete_order(userid, product_list):
     Returns:
         None
 
-    Lead: Rukayat Hossain, 400704484
-    Support: Stella Migmar, 400651317
+    Rukayat Hossain, 400704484
+    
     """
     tax_rate = 0.13
     discount_percent = random.randint(5, 50)
@@ -428,8 +428,8 @@ def customer_summary(userid):
     Returns:
         None
 
-    Lead: Yasar Sadeq, 400681033
-    Support: Rukayat Hossain, 400704484
+    Yasar Sadeq, 400681033
+    
     """
     
     total_orders = 0
