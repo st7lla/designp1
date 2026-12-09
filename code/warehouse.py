@@ -65,7 +65,7 @@ def load_users():
     userids = []
     hashes = []
 
-    ## opening in "a" first makes the file if it doesn't exist yet
+    # opening in "a" first makes the file if it doesn't exist yet
     file = open("users.csv", "a")
     file.close()
 
@@ -91,7 +91,6 @@ def sign_up():
         str: the userid of the new account
 
     Lead: Eric Sun, 400726971
-    Support: Yasar Sadeq, 400681033
     """
     userids, hashes = load_users()
 
@@ -146,7 +145,7 @@ def sign_up():
 
     print("Account created successfully")
     return userid
-    
+
 def authenticate():
     """
     Logs a user in by checking their userid and password against
@@ -158,7 +157,7 @@ def authenticate():
         str: the userid of the user once logged in
 
     Eric Sun, 400726971
-    
+
     """
     # Ask if the user already has an account, and sign them up if not
     if not ask_yes_no("Do you have an account? (y/n): "):
@@ -168,7 +167,7 @@ def authenticate():
         # Read users.csv into a list of userids and a list of hashed passwords
         # (load_users creates the file if it doesn't exist and skips bad lines)
         userids, hashes = load_users()
-        
+
         # Prompt for a userid until the user logs in
         while True:
             userid = input("Enter your userid: ").strip()
@@ -215,7 +214,7 @@ def lookup_products(products):
             is a str and price is a float
 
     Stella Migmar, 400651317
-    
+
     """
     found_products = []
 
@@ -255,6 +254,8 @@ def pack_products(product_list):
     Returns:
         None
     """
+    packed = []  # products the arm actually packed
+
     for product in product_list:
         name = product[0].strip().lower()
         print("Packing " + product[0] + "...")
@@ -320,8 +321,10 @@ def pack_products(product_list):
         arm.rotate_gripper(-8)
         arm.rotate_gripper(15)
         sleep(3)
+        packed.append(product)
 
     arm.home()
+    return packed
 
 
 def complete_order(userid, product_list):
@@ -339,7 +342,7 @@ def complete_order(userid, product_list):
         None
 
     Rukayat Hossain, 400704484
-    
+
     """
     tax_rate = 0.13
     discount_percent = random.randint(5, 50)
@@ -350,7 +353,7 @@ def complete_order(userid, product_list):
         name = item[0]
         price_text = str(item[1]).strip()
 
-        ## only allow numbers with at most one decimal point
+        # only allow numbers with at most one decimal point
         if price_text.count(".") <= 1 and price_text.replace(".", "", 1).isdigit():
             price = float(price_text)
             subtotal += price
@@ -362,7 +365,7 @@ def complete_order(userid, product_list):
         print("cannot complete order")
         return
 
-    ## tax goes on after the discount
+    # tax goes on after the discount
     discount_amount = subtotal * (discount_percent / 100)
     discounted_total = subtotal - discount_amount
     tax_amount = discounted_total * tax_rate
@@ -425,9 +428,9 @@ def customer_summary(userid):
         None
 
     Yasar Sadeq, 400681033
-    
+
     """
-    
+
     total_orders = 0
     total_spent = 0.0
 
@@ -463,7 +466,7 @@ def customer_summary(userid):
                 if item in product_names:
                     index = product_names.index(item)
                     product_counts[index] += 1
-                    
+
                 #for new product add it to the list
                 else:
                     product_names.append(item)
@@ -501,15 +504,16 @@ def main():
     Returns:
         None
     """
-    
+    print("\n" + "=" * 70)
     print("Welcome to the wonderful warehouse of Friday-22!!")
-    print("You are free to place orders and we will ship them to the container!\n")
+    print("You are free to place orders and we will ship them to the container!")
+    print("=" * 70 + "\n")
 
     userid = authenticate()
 
     # Prompt the user to start placing orders
     more_orders = ask_yes_no("Do you want to place an order? (yes/no): ")
-    
+
     while more_orders:
         print("Scan a barcode to place your order")
         products = scan_barcode()
